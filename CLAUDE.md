@@ -45,6 +45,16 @@ python3 tools/make_mod.py         # regenerate music/racer.mod and sfx.mod (all 
 
 There is no emulator, so `check.py` and `preview.py` are the only verification possible on the PC; physics/AI/race logic has no PC port, and anything involving firmware behaviour must be confirmed on the device. The preview uses the engine's default tuning, not the game's overrides.
 
+## MMBasic guidelines
+
+Game code follows the engine's rules: see "MMBasic conventions", "Prefer firmware built-ins to BASIC loops" and "Firmware strictness" in `engine/CLAUDE.md`. In short:
+
+- Variables in SUBs/FUNCTIONs are LOCAL; no name may reuse an engine or built-in name (MMBasic ignores case and the type suffix), and nothing is declared twice.
+- Use firmware built-ins over BASIC loops: `INC`, `MIN`/`MAX`, `SORT`, `TRIM$`, whole-array `MATH`, `MEMORY COPY`/`SET`.
+- `CONST` takes its type from its value: float constants need a float value (`200.0`).
+- Cut strings to their `LENGTH` with `LEFT$` before assigning them.
+- Run `check.py` after every change; it enforces most of this. Things it cannot see must be confirmed on the device.
+
 ## Data
 
 Track and shape formats: `engine/README.md` (a commented copy is at the top of `tracks/harbor.trk` and `shapes.dat`). Any `.trk` in `tracks/` appears in the menu. MOD sample numbers are fixed: 1 kick, 2 snare, 3 bass, 4 lead (the music's), 5 engine (looped), 6 crash, 7 boost, 8 beep, 9 go (the engine's effects).
