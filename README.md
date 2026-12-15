@@ -8,6 +8,13 @@ An original first-person futuristic racing game for the **Pico Computer 3**, wri
 - **Input:** keyboard or USB gamepad.
 - **Sound:** MOD music and sampled sound effects; the engine pitch follows your speed.
 
+<p align="center">
+  <img src="screenshots/hyperlane-desert-1.png" alt="Dust Canyon: the starting grid at GO!, with the opponents' ships ahead and cacti along the road" width="32%">
+  <img src="screenshots/hyperlane-desert-2.png" alt="Dust Canyon: racing at 420 km/h through the rock tunnel" width="32%">
+  <img src="screenshots/hyperlane-desert-3.png" alt="Dust Canyon: a curve through the desert with cacti, a mesa and mountains behind" width="32%">
+</p>
+<p align="center"><em>Dust Canyon: the start, the rock tunnel, and the desert run.</em></p>
+
 The game is built on **pico-race-engine**, included as a git submodule in `engine/`. The engine's [README](engine/README.md) documents its architecture, API, tuning variables and the track and shape file formats.
 
 ---
