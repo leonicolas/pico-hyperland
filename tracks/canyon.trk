@@ -35,13 +35,13 @@ BG, MOUNTAINS, 50, 70, 0.25, 3, mtna, mtnb
 BG, MOUNTAINS, 80, 40, 0.6, 11, mesaa, mesab
 
 ' ---- start ----
-DECO, 0, cactus, -1.6, 7
-DECO, 1, cactus, 1.9, 11
+DECO, 0, cactus, -1.6, 14
+DECO, 1, cactus, 1.9, 22
 STRAIGHT, 40
 OBJ, sign, -1.7
 STRAIGHT, 20
 SEG, 20, 30, 20, 2, -8
-DECO, 2, mesa, 4.0, 30
+DECO, 2, mesa, 4.0, 60
 SEG, 20, 20, 20, -4, 10
 OBJ, boostpad, 0
 STRAIGHT, 30
@@ -51,7 +51,7 @@ SEG, 10, 10, 10, 0, -10
 SEG, 10, 10, 10, 0, 10
 SEG, 10, 10, 10, 0, -12
 SEG, 10, 10, 10, 0, 12
-DECO, 3, rock, 1.25, 13
+DECO, 3, rock, 1.25, 26
 SEG, 20, 40, 20, 5, 0
 DECO, 3, OFF
 STRAIGHT, 20
@@ -69,9 +69,9 @@ STRAIGHT, 25
 TUNNEL, OFF
 
 ' ---- canyon floor back to the start ----
-DECO, 0, cactus, 1.7, 8
-DECO, 1, rock, -1.4, 17
-DECO, 2, mesa, -4.2, 26
+DECO, 0, cactus, 1.7, 16
+DECO, 1, rock, -1.4, 34
+DECO, 2, mesa, -4.2, 52
 SEG, 20, 30, 20, 3, -6
 STRAIGHT, 25
 SEG, 15, 20, 15, -6, 0

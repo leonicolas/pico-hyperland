@@ -39,19 +39,19 @@ BG, MOUNTAINS, 40, 80, 0.2, 9, volca, volcb
 BG, HILLS, 92, 28, 0.7, 4, ridgea, ridgeb
 
 ' ---- start: the basalt flats ----
-DECO, 0, columns, -2.4, 10
-DECO, 1, vent, 1.6, 8
+DECO, 0, columns, -2.4, 20
+DECO, 1, vent, 1.6, 16
 STRAIGHT, 35
 OBJ, gantry, 0
 STRAIGHT, 20
 OBJ, boostpad, 0
 SEG, 20, 30, 20, 4, 6
-DECO, 2, spire, 3.6, 18
+DECO, 2, spire, 3.6, 36
 SEG, 15, 20, 15, -5, -4
 STRAIGHT, 15
 
 ' ---- over the caldera rim ----
-DECO, 3, pylon, -1.15, 4
+DECO, 3, pylon, -1.15, 8
 SEG, 10, 10, 10, 0, 14
 SEG, 10, 10, 10, 0, -14
 SEG, 10, 10, 10, 0, 10
@@ -75,17 +75,17 @@ STRAIGHT, 20
 TUNNEL, OFF
 
 ' ---- ember fields back to the start ----
-DECO, 0, vent, -1.6, 7
-DECO, 1, vent, 1.7, 11
-DECO, 2, spire, -3.8, 14
+DECO, 0, vent, -1.6, 14
+DECO, 1, vent, 1.7, 22
+DECO, 2, spire, -3.8, 28
 SEG, 20, 40, 20, 2, -6
 STRAIGHT, 25
-DECO, 3, barrier, 1.3, 3
+DECO, 3, barrier, 1.3, 6
 SEG, 10, 30, 10, -6, 0
 DECO, 3, OFF
 SEG, 10, 30, 10, 6, 0
 OBJ, sign, 1.7
 STRAIGHT, 30
-DECO, 1, columns, 2.4, 10
+DECO, 1, columns, 2.4, 20
 SEG, 20, 40, 20, -2, 4
 STRAIGHT, 40
