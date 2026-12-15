@@ -1,0 +1,27 @@
+# Non project directories
+frames/
+
+# compiled programs from the PC3 host toolchain (mmbc + cc -> .bc, run by bcrun)
+*.bc
+
+# PC-side Python tools
+__pycache__/
+*.pyc
+
+# device screenshots dropped in for debugging (diag.bas output)
+/diag/
+
+# preview renders written next to the sources
+/*.png
+tools/*.png
+
+# local Claude Code settings
+.claude/settings.local.json
+
+# editors and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db

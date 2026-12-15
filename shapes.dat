@@ -1,0 +1,237 @@
+' ============================================================================
+' shapes.dat - vector shapes for ships and trackside objects.
+'
+' Units: 1.0 = the road's half-width. x runs left (-) to right (+), y runs
+' up from the ground (0). A shape is drawn at its object's lateral position
+' on the near edge of its segment, scaled with distance.
+'
+' Directives (one per line, comma separated, ' starts a comment):
+'   COLOR, name, r, g, b         define or redefine a named palette colour
+'   SHAPE, name, kind, halfwidth kind: DECO (scenery, no collision),
+'                                SOLID (ships crash into it) or BOOST (pad);
+'                                halfwidth is the collision half-width
+'   POLY, colour, x1,y1, x2,y2, x3,y3 [, ...]
+'                                a filled polygon (3+ points) in a named
+'                                colour, or BODY = the colour of the ship
+'                                using the shape (opponent / player colour)
+'   COPY, source, roll, pivot_y  append another shape's polygons rolled by
+'                                'roll' degrees around (0, pivot_y)
+'   END                          end of the shape
+'   SHIPS, player, left, right, rival
+'                                the ship shapes: the player's (straight,
+'                                banked left, banked right) and the
+'                                opponents' (anywhere in the file)
+'
+' Polygons are drawn in order (later ones on top). Put the silhouette
+' first: far away only the first polygon is drawn. A shape of kind BOOST
+' is a boost pad: tracks place it with OBJ.
+' ============================================================================
+
+COLOR, shadow, 10, 10, 14
+COLOR, canopy, 90, 200, 255
+COLOR, trim, 40, 40, 52
+COLOR, glow, 255, 140, 40
+COLOR, pylon, 250, 120, 20
+COLOR, pylonband, 245, 245, 245
+COLOR, pole, 110, 110, 125
+COLOR, lamp, 255, 240, 170
+COLOR, bldg1, 46, 52, 78
+COLOR, bldg2, 62, 70, 100
+COLOR, window, 255, 220, 120
+COLOR, signbg, 30, 30, 40
+COLOR, signfg, 0, 230, 200
+COLOR, gantry, 80, 84, 96
+COLOR, boost, 60, 255, 120
+COLOR, boostarrow, 230, 255, 240
+COLOR, rock1, 130, 82, 50
+COLOR, rock2, 100, 60, 36
+COLOR, cactus, 50, 120, 60
+COLOR, barrier1, 230, 40, 40
+COLOR, barrier2, 240, 240, 240
+COLOR, crane, 220, 170, 30
+COLOR, cont1, 40, 110, 170
+COLOR, cont2, 180, 60, 40
+COLOR, obsid1, 44, 34, 52
+COLOR, obsid2, 26, 20, 32
+COLOR, ember, 255, 120, 30
+COLOR, flame, 250, 90, 20
+COLOR, flamecore, 255, 230, 120
+COLOR, basalt1, 58, 52, 58
+COLOR, basalt2, 40, 36, 42
+COLOR, pine1, 24, 84, 70
+COLOR, pine2, 14, 56, 48
+COLOR, snow, 245, 250, 255
+COLOR, crystal1, 150, 225, 255
+COLOR, crystal2, 80, 160, 230
+COLOR, hut1, 210, 64, 50
+COLOR, hut2, 150, 42, 36
+
+' ---- player / opponent hover ship, seen from behind ----
+' the player's ship straight / banked, and the opponents' ship
+SHIPS, ship_c, ship_l, ship_r, ship_c
+
+SHAPE, ship_c, DECO, 0.15
+POLY, BODY,   -0.17,0.05, 0.17,0.05, 0.10,0.13, -0.10,0.13
+POLY, shadow, -0.15,0.00, 0.15,0.00, 0.12,0.02, -0.12,0.02
+POLY, trim,   -0.19,0.04, -0.14,0.04, -0.15,0.16, -0.19,0.16
+POLY, trim,    0.14,0.04,  0.19,0.04,  0.19,0.16,  0.15,0.16
+POLY, canopy, -0.05,0.13, 0.05,0.13, 0.03,0.17, -0.03,0.17
+POLY, glow,   -0.09,0.06, -0.03,0.06, -0.03,0.09, -0.09,0.09
+POLY, glow,    0.03,0.06,  0.09,0.06,  0.09,0.09,  0.03,0.09
+END
+
+SHAPE, ship_l, DECO, 0.15
+COPY, ship_c, 12, 0.09
+END
+
+SHAPE, ship_r, DECO, 0.15
+COPY, ship_c, -12, 0.09
+END
+
+' ---- road furniture ----
+SHAPE, boostpad, BOOST, 0.22
+POLY, boost, -0.24,0.00, 0.24,0.00, 0.21,0.03, -0.21,0.03
+POLY, boostarrow, -0.12,0.005, 0.00,0.025, 0.12,0.005, 0.00,0.015
+END
+
+SHAPE, pylon, SOLID, 0.05
+POLY, pylon, -0.05,0.00, 0.05,0.00, 0.02,0.22, -0.02,0.22
+POLY, pylonband, -0.036,0.08, 0.036,0.08, 0.03,0.12, -0.03,0.12
+END
+
+SHAPE, barrier, SOLID, 0.25
+POLY, barrier1, -0.25,0.00, 0.25,0.00, 0.25,0.12, -0.25,0.12
+POLY, barrier2, -0.15,0.00, -0.05,0.00, -0.05,0.12, -0.15,0.12
+POLY, barrier2,  0.05,0.00,  0.15,0.00,  0.15,0.12,  0.05,0.12
+END
+
+SHAPE, lamp, DECO, 0.02
+POLY, pole, -0.02,0.00, 0.02,0.00, 0.015,1.20, -0.015,1.20
+POLY, pole, -0.015,1.17, 0.25,1.20, 0.25,1.23, -0.015,1.21
+POLY, lamp, 0.12,1.17, 0.26,1.17, 0.26,1.20, 0.12,1.20
+END
+
+SHAPE, sign, DECO, 0.4
+POLY, signbg, -0.45,0.55, 0.45,0.55, 0.45,1.00, -0.45,1.00
+POLY, pole, -0.38,0.00, -0.34,0.00, -0.34,0.55, -0.38,0.55
+POLY, pole,  0.34,0.00,  0.38,0.00,  0.38,0.55,  0.34,0.55
+POLY, signfg, -0.38,0.70, 0.10,0.70, 0.20,0.85, -0.28,0.85
+POLY, signfg, 0.18,0.70, 0.38,0.70, 0.38,0.85, 0.28,0.85
+END
+
+' spans the road: place it at x = 0
+SHAPE, gantry, DECO, 0
+POLY, gantry, -1.45,1.05, 1.45,1.05, 1.45,1.18, -1.45,1.18
+POLY, gantry, -1.45,0.00, -1.35,0.00, -1.35,1.05, -1.45,1.05
+POLY, gantry,  1.35,0.00,  1.45,0.00,  1.45,1.05,  1.35,1.05
+POLY, lamp, -0.90,1.07, -0.60,1.07, -0.60,1.12, -0.90,1.12
+POLY, lamp, -0.15,1.07,  0.15,1.07,  0.15,1.12, -0.15,1.12
+POLY, lamp,  0.60,1.07,  0.90,1.07,  0.90,1.12,  0.60,1.12
+END
+
+' ---- city / harbour scenery ----
+SHAPE, building, DECO, 0.6
+POLY, bldg1, -0.6,0.0, 0.6,0.0, 0.6,2.4, -0.6,2.4
+POLY, bldg2, 0.25,0.0, 0.6,0.0, 0.6,2.4, 0.25,2.4
+POLY, window, -0.48,1.9, -0.32,1.9, -0.32,2.1, -0.48,2.1
+POLY, window, -0.12,1.9, 0.04,1.9, 0.04,2.1, -0.12,2.1
+POLY, window, -0.48,1.3, -0.32,1.3, -0.32,1.5, -0.48,1.5
+POLY, window, 0.32,1.3, 0.48,1.3, 0.48,1.5, 0.32,1.5
+POLY, window, -0.12,0.7, 0.04,0.7, 0.04,0.9, -0.12,0.9
+POLY, window, 0.32,0.7, 0.48,0.7, 0.48,0.9, 0.32,0.9
+END
+
+SHAPE, tower, DECO, 0.3
+POLY, bldg1, -0.3,0.0, 0.3,0.0, 0.25,4.0, -0.25,4.0
+POLY, bldg2, 0.05,0.0, 0.3,0.0, 0.25,4.0, 0.05,4.0
+POLY, pole, -0.02,4.0, 0.02,4.0, 0.0,4.8
+POLY, lamp, -0.04,4.7, 0.04,4.7, 0.04,4.78, -0.04,4.78
+POLY, window, -0.2,3.2, 0.2,3.2, 0.2,3.28, -0.2,3.28
+POLY, window, -0.2,2.2, 0.2,2.2, 0.2,2.28, -0.2,2.28
+POLY, window, -0.2,1.2, 0.2,1.2, 0.2,1.28, -0.2,1.28
+END
+
+SHAPE, crane, DECO, 0.2
+POLY, crane, -0.12,0.0, 0.12,0.0, 0.08,3.0, -0.08,3.0
+POLY, crane, -0.9,2.9, 1.6,2.9, 1.6,3.05, -0.9,3.05
+POLY, crane, -0.08,3.0, 0.08,3.0, 0.0,3.4
+POLY, pole, 1.2,1.8, 1.24,1.8, 1.24,2.9, 1.2,2.9
+POLY, cont2, 1.05,1.55, 1.40,1.55, 1.40,1.8, 1.05,1.8
+POLY, cont1, -0.9,2.55, -0.55,2.55, -0.55,2.9, -0.9,2.9
+END
+
+SHAPE, containers, DECO, 0.7
+POLY, cont1, -0.7,0.0, 0.7,0.0, 0.7,0.35, -0.7,0.35
+POLY, cont2, -0.7,0.35, 0.1,0.35, 0.1,0.7, -0.7,0.7
+POLY, cont1, 0.1,0.35, 0.7,0.35, 0.7,0.7, 0.1,0.7
+POLY, cont2, -0.3,0.7, 0.5,0.7, 0.5,1.05, -0.3,1.05
+END
+
+' ---- desert scenery ----
+SHAPE, rock, SOLID, 0.25
+POLY, rock1, -0.3,0.0, 0.32,0.0, 0.24,0.22, 0.05,0.32, -0.2,0.26
+POLY, rock2, 0.05,0.0, 0.32,0.0, 0.24,0.22, 0.05,0.32
+END
+
+SHAPE, mesa, DECO, 1.5
+POLY, rock2, -1.6,0.0, 1.6,0.0, 1.2,1.6, 0.9,1.8, -1.0,1.8, -1.3,1.5
+POLY, rock1, -1.2,1.2, 1.2,1.2, 1.15,1.4, -1.25,1.4
+POLY, rock1, 0.2,0.0, 1.6,0.0, 1.2,1.6, 0.9,1.8, 0.4,1.8
+END
+
+SHAPE, cactus, DECO, 0.05
+POLY, cactus, -0.04,0.0, 0.04,0.0, 0.04,0.6, 0.0,0.64, -0.04,0.6
+POLY, cactus, -0.17,0.28, -0.04,0.28, -0.04,0.34, -0.11,0.34, -0.11,0.48, -0.17,0.48
+POLY, cactus, 0.04,0.36, 0.15,0.36, 0.15,0.56, 0.10,0.56, 0.10,0.42, 0.04,0.42
+END
+
+' ---- volcanic scenery ----
+SHAPE, spire, DECO, 0.45
+POLY, obsid1, -0.45,0.0, 0.45,0.0, 0.2,1.2, 0.05,2.6, -0.1,1.6, -0.3,0.9
+POLY, obsid2, 0.05,0.0, 0.45,0.0, 0.2,1.2, 0.05,2.6
+POLY, ember, -0.24,0.5, -0.14,0.5, -0.06,1.05, -0.16,1.05
+POLY, ember, 0.14,0.2, 0.22,0.2, 0.18,0.6
+END
+
+' a lava vent: a basalt cone with a flame plume
+SHAPE, vent, SOLID, 0.25
+POLY, flame, -0.16,0.15, 0.16,0.15, 0.09,0.55, 0.0,0.78, -0.09,0.5
+POLY, basalt1, -0.3,0.0, 0.3,0.0, 0.17,0.18, -0.17,0.18
+POLY, basalt2, 0.05,0.0, 0.3,0.0, 0.17,0.18, 0.05,0.18
+POLY, flamecore, -0.08,0.18, 0.08,0.18, 0.03,0.42, -0.04,0.36
+END
+
+' rectangles only, so it scales cleanly as a sprite
+SHAPE, columns, DECO, 0.5
+POLY, basalt1, -0.5,0.0, -0.2,0.0, -0.2,1.4, -0.5,1.4
+POLY, basalt2, -0.2,0.0, 0.1,0.0, 0.1,1.9, -0.2,1.9
+POLY, basalt1, 0.1,0.0, 0.5,0.0, 0.5,1.1, 0.1,1.1
+POLY, ember, -0.5,0.0, 0.5,0.0, 0.5,0.06, -0.5,0.06
+END
+
+' ---- arctic scenery ----
+SHAPE, pine, DECO, 0.2
+POLY, pine1, -0.36,0.22, 0.36,0.22, 0.0,1.5
+POLY, rock2, -0.05,0.0, 0.05,0.0, 0.05,0.23, -0.05,0.23
+POLY, pine2, 0.0,0.22, 0.36,0.22, 0.0,1.5
+POLY, snow, -0.13,1.12, 0.13,1.12, 0.0,1.5
+POLY, snow, -0.36,0.22, -0.04,0.22, -0.2,0.36
+POLY, snow, -0.24,0.7, 0.04,0.7, -0.1,0.82
+END
+
+SHAPE, crystal, SOLID, 0.2
+POLY, crystal1, -0.22,0.0, 0.22,0.0, 0.12,0.7, 0.0,0.95, -0.14,0.6
+POLY, crystal2, 0.0,0.0, 0.22,0.0, 0.12,0.7, 0.0,0.95
+POLY, snow, -0.09,0.45, -0.03,0.45, -0.03,0.8
+END
+
+' polar research hut, rectangles only
+SHAPE, station, DECO, 0.7
+POLY, hut1, -0.7,0.0, 0.7,0.0, 0.7,0.6, -0.7,0.6
+POLY, hut2, 0.3,0.0, 0.7,0.0, 0.7,0.6, 0.3,0.6
+POLY, snow, -0.76,0.6, 0.76,0.6, 0.76,0.72, -0.76,0.72
+POLY, window, -0.5,0.3, -0.3,0.3, -0.3,0.45, -0.5,0.45
+POLY, window, -0.1,0.3, 0.1,0.3, 0.1,0.45, -0.1,0.45
+POLY, pole, 0.45,0.72, 0.49,0.72, 0.49,1.4, 0.45,1.4
+POLY, lamp, 0.41,1.4, 0.53,1.4, 0.53,1.46, 0.41,1.46
+END

@@ -1,0 +1,91 @@
+' ============================================================================
+' magma.trk - "Magma Rift": a night run across a live volcano: lava-lit
+' rumble strips, flame vents, obsidian spires, a climb over the caldera rim
+' and a lava tube. The format is documented in harbor.trk.
+' ============================================================================
+
+NAME, Magma Rift
+LAPS, 3
+CARS, 6
+LANES, 3
+
+' volcanic night: a smoky red sky, black basalt, glowing lava
+COLOR, skytop, 18, 4, 10
+COLOR, skybot, 160, 44, 20
+SKY, skytop, skybot
+COLOR, far, 30, 14, 16
+COLOR, grass1, 42, 26, 28
+COLOR, grass2, 28, 16, 20
+COLOR, road1, 72, 64, 72
+COLOR, road2, 58, 52, 60
+COLOR, rumble1, 255, 140, 20
+COLOR, rumble2, 50, 22, 20
+COLOR, lane, 255, 200, 90
+COLOR, start1, 250, 240, 220
+COLOR, start2, 30, 20, 20
+COLOR, floor1, 70, 34, 22
+COLOR, floor2, 38, 16, 12
+COLOR, wall1, 170, 56, 20
+COLOR, wall2, 96, 26, 12
+COLOR, ceil1, 74, 26, 16
+COLOR, ceil2, 36, 10, 8
+COLOR, portal, 90, 40, 32
+COLOR, volca, 54, 22, 28
+COLOR, volcb, 255, 96, 30
+COLOR, ridgea, 32, 14, 18
+COLOR, ridgeb, 200, 60, 24
+
+BG, MOUNTAINS, 40, 80, 0.2, 9, volca, volcb
+BG, HILLS, 92, 28, 0.7, 4, ridgea, ridgeb
+
+' ---- start: the basalt flats ----
+DECO, 0, columns, -2.4, 10
+DECO, 1, vent, 1.6, 8
+STRAIGHT, 35
+OBJ, gantry, 0
+STRAIGHT, 20
+OBJ, boostpad, 0
+SEG, 20, 30, 20, 4, 6
+DECO, 2, spire, 3.6, 18
+SEG, 15, 20, 15, -5, -4
+STRAIGHT, 15
+
+' ---- over the caldera rim ----
+DECO, 3, pylon, -1.15, 4
+SEG, 10, 10, 10, 0, 14
+SEG, 10, 10, 10, 0, -14
+SEG, 10, 10, 10, 0, 10
+SEG, 10, 10, 10, 0, -10
+DECO, 3, OFF
+STRAIGHT, 20
+SEG, 20, 30, 20, -3, 0
+OBJ, boostpad, 0.4
+STRAIGHT, 20
+
+' ---- lava tube ----
+DECO, 0, OFF
+DECO, 1, OFF
+DECO, 2, OFF
+TUNNEL, ON
+STRAIGHT, 25
+SEG, 15, 30, 15, 5, -8
+SEG, 15, 20, 15, -5, 0
+OBJ, boostpad, -0.3
+STRAIGHT, 20
+TUNNEL, OFF
+
+' ---- ember fields back to the start ----
+DECO, 0, vent, -1.6, 7
+DECO, 1, vent, 1.7, 11
+DECO, 2, spire, -3.8, 14
+SEG, 20, 40, 20, 2, -6
+STRAIGHT, 25
+DECO, 3, barrier, 1.3, 3
+SEG, 10, 30, 10, -6, 0
+DECO, 3, OFF
+SEG, 10, 30, 10, 6, 0
+OBJ, sign, 1.7
+STRAIGHT, 30
+DECO, 1, columns, 2.4, 10
+SEG, 20, 40, 20, -2, 4
+STRAIGHT, 40

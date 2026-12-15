@@ -1,0 +1,145 @@
+' ============================================================================
+' harbor.trk - "Neon Harbor": a night circuit through a container port,
+' with a harbour tunnel, a ridge of hills and boost pads.
+'
+' TRACK FORMAT (one directive per line, comma separated, ' starts a comment)
+'
+' Header (anywhere, usually first):
+'   NAME, text                    title shown in the menu
+'   LAPS, n                       laps in a race (1-9)
+'   CARS, n                       opponents (0-7)
+'   LANES, n                      lanes painted on the road (1-6)
+'
+' Colours (palette names; see engine/palette.inc PalDefaults for the engine's
+' own names: grass1/2, rumble1/2, road1/2, lane, start1/2, floor1/2,
+' wall1/2, ceil1/2, portal, far, skytop, skybot, hud, hudhi, huddim,
+' menubg, menuhi, player, car1..car7; shapes.dat adds its own):
+'   COLOR, name, r, g, b          define a colour or change an existing one
+'   SKY, top, horizon             sky gradient between two named colours
+'
+' Backdrop layers (up to 5; drawn in order, each scrolls with the curves):
+'   BG, MOUNTAINS|HILLS|CITY, top, height, parallax, seed, colourA, colourB
+'   BG, PNG, top, height, parallax, file
+'       top/height: screen rows the layer covers (the horizon is row 120)
+'       parallax:   scroll speed (0 = fixed, 1 = normal, smaller = further)
+'       seed:       changes the procedural shape
+'       colourA/B:  body and rim (MOUNTAINS/HILLS) or blocks and windows (CITY)
+'       file:       a PNG of any width x 'height' rows (only 320 columns are
+'                   used; make it tile left/right); alpha = see-through
+'
+' Road, built from the start line onwards (one segment = 200 units):
+'   SEG, enter, hold, leave, curve, hill
+'       a section of enter+hold+leave segments: the curve eases in over
+'       'enter', holds for 'hold' and eases out over 'leave'. curve is
+'       -6 (hard left) .. 6 (hard right); hill is the height change over the
+'       section in segment lengths (+ up, - down). The lap's total climb is
+'       evened out so that the end meets the start.
+'   STRAIGHT, n                   n flat, straight segments
+'
+' Things placed at the build cursor (the next segment to be built):
+'   TUNNEL, ON|OFF                segments built while ON are inside a tunnel
+'   DECO, slot, shape, x, every   from here on put 'shape' at lateral x
+'                                 (1.0 = road edge) every 'every' segments;
+'                                 slots 0-4 run at the same time
+'   DECO, slot, OFF               stop a slot
+'   OBJ, shape, x                 one object on the next segment (a shape of
+'                                 kind BOOST, like boostpad, is a boost pad)
+'
+' A track needs at least 102 segments; objects are limited to 901 per track.
+' ============================================================================
+
+NAME, Neon Harbor
+LAPS, 3
+CARS, 5
+LANES, 3
+
+' night palette
+COLOR, skytop, 6, 4, 24
+COLOR, skybot, 70, 30, 90
+SKY, skytop, skybot
+COLOR, far, 10, 12, 26
+COLOR, grass1, 16, 18, 34
+COLOR, grass2, 12, 14, 28
+COLOR, road1, 52, 54, 70
+COLOR, road2, 46, 48, 64
+COLOR, rumble1, 0, 220, 210
+COLOR, rumble2, 30, 30, 46
+COLOR, lane, 200, 200, 230
+COLOR, floor1, 34, 36, 48
+COLOR, floor2, 22, 24, 34
+COLOR, wall1, 60, 50, 90
+COLOR, wall2, 40, 32, 62
+COLOR, ceil1, 26, 22, 40
+COLOR, ceil2, 14, 12, 24
+COLOR, portal, 40, 44, 60
+COLOR, citya, 24, 20, 48
+COLOR, cityb, 255, 200, 90
+COLOR, citynear, 34, 30, 62
+COLOR, citylit, 0, 220, 230
+COLOR, hilla, 20, 16, 40
+COLOR, hillb, 120, 60, 160
+
+BG, HILLS, 70, 50, 0.3, 7, hilla, hillb
+BG, CITY, 60, 60, 0.6, 21, citya, cityb
+BG, CITY, 80, 40, 1.0, 5, citynear, citylit
+
+' ---- start straight along the quay ----
+DECO, 0, lamp, -1.4, 6
+DECO, 1, containers, 2.6, 9
+STRAIGHT, 30
+OBJ, gantry, 0
+STRAIGHT, 30
+OBJ, boostpad, 0
+SEG, 15, 40, 15, 3, 0
+DECO, 1, crane, 3.0, 14
+SEG, 10, 30, 10, -2, 4
+STRAIGHT, 20
+SEG, 20, 30, 20, -5, 0
+OBJ, boostpad, -0.4
+STRAIGHT, 30
+
+' ---- up over the ridge ----
+DECO, 1, building, 2.4, 8
+DECO, 2, building, -2.6, 10
+SEG, 20, 20, 20, 0, 18
+SEG, 10, 20, 10, 2, -10
+OBJ, sign, 1.7
+SEG, 15, 25, 15, 4, -8
+STRAIGHT, 25
+DECO, 3, pylon, 1.15, 4
+SEG, 10, 20, 10, -4, 0
+DECO, 3, OFF
+STRAIGHT, 20
+
+' ---- harbour tunnel ----
+DECO, 0, OFF
+DECO, 1, OFF
+DECO, 2, OFF
+TUNNEL, ON
+DECO, 0, lamp, 1.25, 5
+STRAIGHT, 20
+SEG, 20, 40, 20, 3, -6
+OBJ, boostpad, 0.3
+STRAIGHT, 30
+SEG, 20, 30, 20, -3, 6
+DECO, 0, OFF
+TUNNEL, OFF
+
+' ---- city run back to the start ----
+DECO, 0, lamp, -1.4, 6
+DECO, 1, tower, 2.8, 12
+DECO, 2, building, -2.5, 9
+STRAIGHT, 25
+SEG, 15, 20, 15, 5, 0
+OBJ, sign, -1.8
+SEG, 15, 20, 15, -5, 0
+STRAIGHT, 20
+DECO, 3, barrier, 1.3, 3
+SEG, 10, 40, 10, 3, 3
+DECO, 3, OFF
+SEG, 20, 40, 20, -2, -3
+STRAIGHT, 20
+DECO, 1, containers, 2.6, 9
+DECO, 2, crane, -3.0, 16
+SEG, 20, 50, 20, 2, 0
+STRAIGHT, 40

@@ -1,0 +1,83 @@
+' ============================================================================
+' canyon.trk - "Dust Canyon": a daytime desert circuit with mesas, a rock
+' tunnel and big dips. The format is documented in harbor.trk.
+' ============================================================================
+
+NAME, Dust Canyon
+LAPS, 3
+CARS, 6
+LANES, 2
+
+COLOR, skytop, 40, 110, 200
+COLOR, skybot, 250, 200, 150
+SKY, skytop, skybot
+COLOR, far, 196, 140, 90
+COLOR, grass1, 214, 160, 100
+COLOR, grass2, 200, 148, 92
+COLOR, road1, 110, 100, 96
+COLOR, road2, 100, 92, 88
+COLOR, rumble1, 240, 240, 240
+COLOR, rumble2, 220, 60, 40
+COLOR, lane, 250, 230, 120
+COLOR, floor1, 90, 64, 44
+COLOR, floor2, 66, 46, 32
+COLOR, wall1, 150, 92, 56
+COLOR, wall2, 112, 66, 40
+COLOR, ceil1, 104, 62, 38
+COLOR, ceil2, 74, 44, 26
+COLOR, portal, 166, 100, 60
+COLOR, mtna, 150, 90, 110
+COLOR, mtnb, 230, 170, 160
+COLOR, mesaa, 176, 96, 60
+COLOR, mesab, 220, 140, 90
+
+BG, MOUNTAINS, 50, 70, 0.25, 3, mtna, mtnb
+BG, MOUNTAINS, 80, 40, 0.6, 11, mesaa, mesab
+
+' ---- start ----
+DECO, 0, cactus, -1.6, 7
+DECO, 1, cactus, 1.9, 11
+STRAIGHT, 40
+OBJ, sign, -1.7
+STRAIGHT, 20
+SEG, 20, 30, 20, 2, -8
+DECO, 2, mesa, 4.0, 30
+SEG, 20, 20, 20, -4, 10
+OBJ, boostpad, 0
+STRAIGHT, 30
+
+' ---- the dips ----
+SEG, 10, 10, 10, 0, -10
+SEG, 10, 10, 10, 0, 10
+SEG, 10, 10, 10, 0, -12
+SEG, 10, 10, 10, 0, 12
+DECO, 3, rock, 1.25, 13
+SEG, 20, 40, 20, 5, 0
+DECO, 3, OFF
+STRAIGHT, 20
+SEG, 15, 20, 15, -3, 4
+
+' ---- rock tunnel ----
+DECO, 0, OFF
+DECO, 1, OFF
+DECO, 2, OFF
+TUNNEL, ON
+STRAIGHT, 30
+SEG, 20, 20, 20, -4, 0
+OBJ, boostpad, -0.3
+STRAIGHT, 25
+TUNNEL, OFF
+
+' ---- canyon floor back to the start ----
+DECO, 0, cactus, 1.7, 8
+DECO, 1, rock, -1.4, 17
+DECO, 2, mesa, -4.2, 26
+SEG, 20, 30, 20, 3, -6
+STRAIGHT, 25
+SEG, 15, 20, 15, -6, 0
+OBJ, boostpad, 0.4
+SEG, 15, 30, 15, 4, 2
+STRAIGHT, 30
+SEG, 20, 40, 20, -2, 0
+OBJ, sign, 1.7
+STRAIGHT, 40
